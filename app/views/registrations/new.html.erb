@@ -1,0 +1,35 @@
+<h1>注册新用户</h1>
+
+<%= form_with model: @user, url: registration_path do |f| %>
+  <div>
+    <%= f.label :email, '邮箱' %>
+    <%= f.email_field :email, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :username, '用户名' %>
+    <%= f.text_field :username, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :password, '密码' %>
+    <%= f.password_field :password, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation, '确认密码' %>
+    <%= f.password_field :password_confirmation, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :phone, '手机号' %>
+    <%= f.telephone_field :phone %>
+  </div>
+
+  <div>
+    <%= f.label :address, '地址' %>
+    <%= f.text_area :address %>
+  </div>
+
+  <%= f.submit '注册', class: 'btn btn-primary' %>
+<% end %>
