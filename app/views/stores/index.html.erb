@@ -1,0 +1,16 @@
+<h1>店铺列表</h1>
+
+<% if logged_in? %>
+  <%= link_to '创建新店铺', new_store_path, class: 'btn btn-primary' %>
+<% end %>
+
+<div class="store-list">
+  <% @stores.each do |store| %>
+    <div class="store-card">
+      <h2><%= link_to store.name, store_path(store) %></h2>
+      <p><%= truncate(store.description, length: 120) %></p>
+      <span>店主：<%= store.user.username %></span>
+      <span>状态：<%= store.status %></span>
+    </div>
+  <% end %>
+</div>

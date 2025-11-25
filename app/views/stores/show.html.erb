@@ -1,0 +1,20 @@
+<h1><%= @store.name %></h1>
+<p><%= @store.description %></p>
+<p>状态：<%= @store.status %></p>
+<p>店主：<%= @store.user.username %></p>
+
+<% if logged_in? && current_user == @store.user %>
+  <%= link_to '编辑店铺', edit_store_path(@store), class: 'btn btn-secondary' %>
+  <%= link_to '删除店铺', store_path(@store), method: :delete, data: { confirm: '确定删除该店铺吗？' }, class: 'btn btn-danger' %>
+  <%= link_to '发布店铺', publish_store_path(@store), method: :patch %>
+<% end %>
+
+<h2>店铺商品</h2>
+<% @products.each do |product| %>
+  <div class="product-card">
+    <h3><%= product.name %></h3>
+    <p><%= product.description %></p>
+    <p>价格：¥<%= product.price %></p>
+    <p>库存：<%= product.stock %></p>
+  </div>
+<% end %>

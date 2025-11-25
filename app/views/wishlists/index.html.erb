@@ -1,0 +1,14 @@
+<h1>我的愿望清单</h1>
+
+<%= link_to '创建新清单', new_wishlist_path, class: 'btn btn-primary' %>
+
+<div class="wishlist-list">
+  <% @wishlists.each do |wishlist| %>
+    <div class="wishlist-card">
+      <h3><%= link_to wishlist.name, wishlist_path(wishlist) %></h3>
+      <p><%= wishlist.description %></p>
+      <span>商品数量：<%= wishlist.products.count %></span>
+      <span>创建于：<%= wishlist.created_at.strftime('%Y-%m-%d') %></span>
+    </div>
+  <% end %>
+</div>

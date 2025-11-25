@@ -1,0 +1,31 @@
+<h1><%= @wishlist.name %></h1>
+<p><%= @wishlist.description %></p>
+
+<%= link_to '编辑', edit_wishlist_path(@wishlist), class: 'btn btn-secondary' %>
+<%= link_to '删除', wishlist_path(@wishlist), method: :delete, data: { confirm: '确定要删除该愿望清单吗？' }, class: 'btn btn-danger' %>
+
+<h2>愿望清单商品</h2>
+<table>
+  <thead>
+    <tr>
+      <th>商品名称</th>
+      <th>价格</th>
+      <th>优先级</th>
+      <th>备注</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @wishlist_items.each do |item| %>
+      <tr>
+        <td><%= link_to item.product.name, store_product_path(item.product.store, item.product) %></td>
+        <td>¥<%= item.product.price %></td>
+        <td><%= item.priority %></td>
+        <td><%= item.note %></td>
+        <td>
+          <%= link_to '移除', wishlist_wishlist_item_path(@wishlist, item), method: :delete, data: { confirm: '确定移除该商品吗？' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
